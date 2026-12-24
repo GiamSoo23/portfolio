@@ -1,5 +1,3 @@
-import type { AccentColor } from './types'
-
 export interface SkillUse {
   label: string
   /** Hash route to the entry, or an external URL. Omitted when there is nothing to link to. */
@@ -14,7 +12,6 @@ export interface Skill {
 export interface SkillGroup {
   id: string
   title: string
-  accent: AccentColor
   skills: Skill[]
 }
 
@@ -32,7 +29,6 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'languages',
     title: 'Languages',
-    accent: 'orange',
     skills: [
       { name: 'TypeScript', usedIn: [FGC_PLATFORM, PANELLY, THIS_SITE] },
       { name: 'Python', usedIn: [MOLES] },
@@ -47,7 +43,6 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'web',
     title: 'Web and backend',
-    accent: 'blue',
     skills: [
       { name: 'React', usedIn: [FGC_PLATFORM, PANELLY, THIS_SITE] },
       { name: 'Next.js', usedIn: [FGC_PLATFORM, PANELLY] },
@@ -60,7 +55,6 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'cloud',
     title: 'Cloud and data',
-    accent: 'teal',
     skills: [
       { name: 'Supabase', usedIn: [FGC_PLATFORM, MOX] },
       { name: 'PostgreSQL', usedIn: [FGC_PLATFORM] },
@@ -71,7 +65,6 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'mainframe',
     title: 'Mainframe',
-    accent: 'violet',
     skills: [
       { name: 'COBOL', usedIn: [IBM_Z_XPLORE] },
       { name: 'JCL', usedIn: [IBM_Z_XPLORE] },
@@ -82,7 +75,6 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'ai',
     title: 'AI',
-    accent: 'pink',
     skills: [
       { name: 'Gemini AI SDK', usedIn: [PANELLY] },
       { name: 'Claude Code', usedIn: [{ label: 'daily development' }] },
@@ -91,7 +83,6 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'hardware',
     title: 'Hardware and XR',
-    accent: 'red',
     skills: [
       { name: 'ESP32', usedIn: [MOLES] },
       { name: 'Magic Leap 2', usedIn: [ENCODE] },
@@ -103,7 +94,6 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'production',
     title: 'Production',
-    accent: 'gold',
     skills: [
       { name: 'Video and photo production', usedIn: [FGC, COPA] },
       { name: 'AV planning', usedIn: [COPA] },
@@ -113,7 +103,6 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'spoken',
     title: 'Spoken languages',
-    accent: 'green',
     skills: [
       { name: 'English', usedIn: [] },
       { name: 'Spanish', usedIn: [] },

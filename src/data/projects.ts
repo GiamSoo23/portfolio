@@ -12,8 +12,6 @@ export const projects: Entry[] = [
     summary:
       'A set of small wireless sensors you place around a pile of rubble to detect the tiny movements of someone breathing underneath, inspired by the 2026 earthquakes in Venezuela.',
     tech: ['ESP32', 'UWB', 'C++', 'Python', 'Signal Processing', '3D Printing'],
-    accent: 'red',
-    emoji: '📡',
     images: [
       { src: asset('moles-1.jpeg'), alt: 'M.O.L.E.S. cover: three sensor nodes linked over a pile of rubble, ShellHacks 2026' },
       { src: asset('moles-2.jpeg'), alt: 'Three sensor nodes in their 3D-printed cases placed around a bin of rubble for testing' },
@@ -42,8 +40,6 @@ export const projects: Entry[] = [
     summary:
       'A solar-savings estimation pipeline combining the Google Solar API, EIA API, and Google Places to give homeowners a realistic savings estimate.',
     tech: ['Next.js', 'Google Solar API', 'EIA API', 'Zod'],
-    accent: 'gold',
-    emoji: '☀️',
     images: [
       { src: asset('panelly-1.jpeg'), alt: 'Panelly landing page: "Turn your energy habits into a solar savings plan"' },
       { src: asset('panelly-2.jpeg'), alt: 'Panelly home screen inviting the user to start the energy challenge' },
@@ -70,8 +66,6 @@ export const projects: Entry[] = [
     summary:
       'A cross-platform file-relay app moving files up to 500MB between Mac and Android through a private Supabase bucket.',
     tech: ['Swift', 'Kotlin', 'Supabase'],
-    accent: 'teal',
-    emoji: '🔁',
     images: [
       { src: asset('mox-1.jpg'), alt: 'Mox app icon' },
       { src: asset('mox-2.jpeg'), alt: 'Mox menu-bar app on a Mac, showing a file just received from Android' },
