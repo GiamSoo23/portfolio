@@ -69,6 +69,12 @@ export function SunMenu({ active }: { active: PageId }) {
     }
   }, [open])
 
+  const toggle = () => {
+    // A short tap you can feel, on phones that support it. Safari on iPhone has no vibration.
+    navigator.vibrate?.(20)
+    setOpen(!open)
+  }
+
   return (
     <header className="sun-menu" data-open={open} data-compact={compact && !open}>
       <div className="sun-menu__bar" aria-hidden="true">
@@ -82,7 +88,7 @@ export function SunMenu({ active }: { active: PageId }) {
         aria-label={open ? 'Close menu' : 'Menu'}
         aria-expanded={open}
         aria-controls="sun-menu-pages"
-        onClick={() => setOpen(!open)}
+        onClick={toggle}
       >
         <img src={sun} alt="" width={150} height={150} />
         <span className="sun-menu__label" aria-hidden="true">
