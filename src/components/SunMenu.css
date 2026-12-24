@@ -1,0 +1,274 @@
+/* The header keeps its full height in the page; its contents are fixed, so shrinking never moves the page. */
+.sun-menu {
+  --bar: 210px;
+  --sun: 150px;
+  --sun-y: 96px;
+  /* One design pixel of the open menu, smaller on short windows. */
+  --u: min(1px, 100svh / 740);
+  height: 210px;
+}
+
+.sun-menu[data-compact='true'] {
+  --bar: 76px;
+  --sun: 64px;
+  --sun-y: 38px;
+}
+
+.sun-menu[data-open='true'] {
+  --sun: calc(230 * var(--u));
+  --sun-y: calc(150 * var(--u));
+}
+
+.sun-menu__bar {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  height: var(--bar);
+  background: var(--night);
+  transition: height 0.35s ease;
+  pointer-events: none;
+}
+
+.sun-menu:not([data-compact='true']) .sun-menu__bar {
+  background: none;
+}
+
+.sun-menu[data-compact='true'] .sun-menu__bar {
+  border-bottom: 1px solid var(--gold);
+  pointer-events: auto;
+}
+
+/* Thin double gold line with a diamond at its inner end. */
+.sun-menu__line {
+  position: absolute;
+  top: calc(var(--sun-y) - 2px);
+  left: max(24px, 50% - 600px);
+  right: calc(50% + var(--sun) / 2 + 45px);
+  height: 5px;
+  border: solid var(--gold);
+  border-width: 1px 0;
+  transition: top 0.35s ease, right 0.35s ease, left 0.35s ease;
+}
+
+.sun-menu__line::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  right: -17px;
+  width: 10px;
+  height: 10px;
+  background: var(--jazz-light);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.sun-menu__line + .sun-menu__line {
+  left: calc(50% + var(--sun) / 2 + 45px);
+  right: max(24px, 50% - 600px);
+}
+
+.sun-menu__line + .sun-menu__line::after {
+  right: auto;
+  left: -17px;
+}
+
+.sun-menu__sun {
+  position: fixed;
+  z-index: 52;
+  top: calc(var(--sun-y) - var(--sun) / 2);
+  left: calc(50% - var(--sun) / 2);
+  width: var(--sun);
+  height: var(--sun);
+  border-radius: 50%;
+  transition: top 0.35s ease, left 0.35s ease, width 0.35s ease, height 0.35s ease;
+}
+
+.sun-menu__sun img {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .sun-menu__sun:hover img {
+    transform: rotate(45deg);
+  }
+}
+
+.sun-menu__label {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding-left: 0.4em;
+  font-family: var(--font-label);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  transition: opacity 0.2s ease;
+}
+
+.sun-menu:is([data-compact='true'], [data-open='true']) .sun-menu__label {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* --- Open menu --- */
+
+.sun-menu__pages {
+  position: fixed;
+  z-index: 51;
+  inset: 0;
+  overflow: hidden;
+  background: var(--night);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+
+.sun-menu[data-open='true'] .sun-menu__pages {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sun-menu__pages::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/ornaments/fan-tile.svg') center top / 120px;
+  opacity: 0.05;
+}
+
+.sun-menu__rays {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 480 * var(--u));
+  width: calc(960 * var(--u));
+  height: calc(740 * var(--u));
+}
+
+.sun-menu__hint {
+  position: absolute;
+  top: calc(690 * var(--u));
+  left: 0;
+  right: 0;
+  font-family: var(--font-label);
+  font-size: calc(16 * var(--u));
+  line-height: 1.2;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Scaling from the SVG origin makes each ray grow out of the sun. */
+.ray {
+  transform: scale(0.2);
+  opacity: 0;
+  transition: transform 0.2s ease-in, opacity 0.15s ease-in;
+}
+
+.sun-menu[data-open='true'] .ray {
+  transform: scale(1);
+  opacity: 1;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1), opacity 0.2s ease;
+  transition-delay: calc(80ms + var(--i) * 45ms);
+}
+
+.ray__beam {
+  fill: var(--gold);
+  transition: fill 0.2s ease;
+}
+
+.ray__line {
+  fill: none;
+  stroke: var(--night);
+}
+
+.ray__name {
+  fill: var(--night);
+  font-family: var(--font-ray);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-anchor: middle;
+  text-transform: uppercase;
+}
+
+.ray[aria-current] .ray__beam {
+  fill: var(--jazz);
+}
+
+.ray[aria-current] .ray__line {
+  stroke: var(--night);
+}
+
+.ray[aria-current] .ray__name {
+  fill: var(--ivory);
+}
+
+@media (hover: hover) {
+  .ray:not([aria-current]):hover .ray__beam {
+    fill: var(--cream);
+  }
+}
+
+.ray:focus-visible {
+  outline: none;
+}
+
+.ray:focus-visible .ray__beam {
+  stroke: var(--ivory);
+  stroke-width: 4;
+}
+
+@media (max-width: 719px) {
+  .sun-menu {
+    --bar: 150px;
+    --sun: 104px;
+    --sun-y: 64px;
+    --u: min(100vw / 390, 1.5px, 100svh / 400);
+    height: 150px;
+  }
+
+  .sun-menu[data-compact='true'] {
+    --bar: 68px;
+    --sun: 56px;
+    --sun-y: 34px;
+  }
+
+  .sun-menu[data-open='true'] {
+    --sun: calc(120 * var(--u));
+    --sun-y: calc(82 * var(--u));
+  }
+
+  .sun-menu__line {
+    left: 16px;
+    right: calc(50% + var(--sun) / 2 + 24px);
+  }
+
+  .sun-menu__line + .sun-menu__line {
+    left: calc(50% + var(--sun) / 2 + 24px);
+    right: 16px;
+  }
+
+  .sun-menu__line::after {
+    content: none;
+  }
+
+  .sun-menu__label {
+    font-size: 0.8125rem;
+  }
+
+  .sun-menu__rays {
+    left: calc(50% - 195 * var(--u));
+    width: calc(390 * var(--u));
+    height: calc(400 * var(--u));
+  }
+
+  .sun-menu__hint {
+    top: calc(360 * var(--u));
+    font-size: calc(12 * var(--u));
+  }
+}
