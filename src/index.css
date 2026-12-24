@@ -362,6 +362,24 @@ img {
   }
 }
 
+/* Plain summary in index.html. The delay keeps it from flashing before React renders. */
+.boot {
+  display: grid;
+  gap: 1rem;
+  padding-block: 4rem;
+  animation: boot-in 0.3s 1s backwards;
+}
+
+.boot a {
+  text-decoration: underline;
+}
+
+@keyframes boot-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     scroll-behavior: auto;
