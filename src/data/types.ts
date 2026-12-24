@@ -1,5 +1,3 @@
-export type AccentColor = 'violet' | 'blue' | 'teal' | 'orange' | 'pink' | 'gold' | 'red' | 'green'
-
 export interface Photo {
   src: string
   alt: string
@@ -44,12 +42,10 @@ export interface Entry {
   links?: EntryLink[]
   /** Teammates' full names, shown as "Built with ...". */
   team?: string[]
-  accent: AccentColor
-  /** Photos served from public/projects/. The first one is the card thumbnail. Falls back to `emoji` when empty. Ignored when `subsections` is set. */
+  /** Photos served from public/projects/. The first one is the card thumbnail. Falls back to a fan pattern when empty. Ignored when `subsections` is set. */
   images?: Photo[]
   /** When set, the card and modal show a toggle to switch between sub-galleries (e.g. two different roles under one card). */
   subsections?: EntrySubsection[]
-  emoji: string
   /** Shows a "Currently Working" badge on the card. */
   currentlyWorking?: boolean
   /** When true, the entry is not rendered anywhere on the site. */

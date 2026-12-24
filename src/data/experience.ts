@@ -11,8 +11,6 @@ export const experience: Entry[] = [
     summary:
       'Human-computer interaction research building mixed-reality study experiences on Magic Leap 2, as part of a 6-person team directed by Julia Woodward.',
     tech: ['C#', 'Unity', 'Magic Leap 2', 'Ultraleap'],
-    accent: 'violet',
-    emoji: '🥽',
     currentlyWorking: true,
     images: [
       { src: asset('encode-1.jpeg'), alt: 'EnCoDe Lab workstation with a mixed-reality study scene open in Unity' },
@@ -33,8 +31,6 @@ export const experience: Entry[] = [
     summary:
       'A web app that replaced paper sheets and word-of-mouth coordination for about 300 staff and volunteers across 10 roles at the FIRST Global Challenge, a robotics competition with 191 national teams.',
     tech: ['Next.js 16', 'TypeScript', 'Prisma', 'Supabase', 'PostgreSQL', 'Vercel'],
-    accent: 'blue',
-    emoji: '🌐',
     currentlyWorking: true,
     images: [
       { src: asset('fgcops-1.jpeg'), alt: 'Step & Repeat tracker showing which national teams have been filmed' },

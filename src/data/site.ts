@@ -1,7 +1,7 @@
 import { experience } from './experience'
 import { leadership } from './leadership'
 import { projects } from './projects'
-import { asset, published, type AccentColor, type Photo } from './types'
+import { asset, published, type Photo } from './types'
 
 export const SITE_NAME = 'Gregory Ramírez Fuentes'
 
@@ -13,10 +13,8 @@ export interface PageInfo {
   /** Browser tab title prefix. */
   title: string
   description: string
-  accent: AccentColor
   thumbnail?: Photo
-  emoji: string
-  /** Hidden from the navbar and the home page cards when false. */
+  /** Hidden from the menu and the home page cards when false. */
   visible: boolean
 }
 
@@ -26,8 +24,6 @@ export const pages: PageInfo[] = [
     label: 'Home',
     title: 'Portfolio',
     description: '',
-    accent: 'orange',
-    emoji: '👋',
     visible: true,
   },
   {
@@ -35,9 +31,7 @@ export const pages: PageInfo[] = [
     label: 'Experience',
     title: 'Experience',
     description: 'Research at the EnCoDe Lab and the platform I lead for FIRST Global.',
-    accent: 'violet',
     thumbnail: experience[0].images?.[0],
-    emoji: '💼',
     visible: published(experience).length > 0,
   },
   {
@@ -45,9 +39,7 @@ export const pages: PageInfo[] = [
     label: 'Projects',
     title: 'Projects',
     description: 'Hackathon builds and side projects, from rubble sensors to file relays.',
-    accent: 'red',
     thumbnail: projects[0].images?.[0],
-    emoji: '🛠️',
     visible: published(projects).length > 0,
   },
   {
@@ -55,9 +47,7 @@ export const pages: PageInfo[] = [
     label: 'Leadership',
     title: 'Leadership',
     description: 'SHPE at USF, FIRST Global, and Copa Ka’i.',
-    accent: 'pink',
     thumbnail: leadership[0].images?.[0],
-    emoji: '🚀',
     visible: published(leadership).length > 0,
   },
   {
@@ -65,9 +55,7 @@ export const pages: PageInfo[] = [
     label: 'Skills',
     title: 'Skills',
     description: 'What I work with, where I used it, plus certifications and badges.',
-    accent: 'teal',
     thumbnail: { src: asset('moles-5.jpeg'), alt: 'Signal analysis graph from M.O.L.E.S. confirming a breathing signal' },
-    emoji: '🧰',
     visible: true,
   },
 ]

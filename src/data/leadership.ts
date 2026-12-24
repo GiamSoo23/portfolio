@@ -11,8 +11,6 @@ export const leadership: Entry[] = [
     summary:
       "As VP of Technology for the Society of Hispanic Professional Engineers (SHPE) at USF, directed the strategy for the chapter's two annual hackathons, Hackabull and HackJam, from sponsorships to the tech behind the attendee experience.",
     tech: ['Event Strategy', 'Sponsorship', 'Team Leadership'],
-    accent: 'pink',
-    emoji: '🚀',
     images: [
       { src: asset('shpe-1.jpeg'), alt: 'Hackabull organizers and participants in front of the event screen listing partners and sponsors' },
       { src: asset('shpe-2.jpeg'), alt: 'Students in a lecture hall during a Hackabull session' },
@@ -32,8 +30,6 @@ export const leadership: Entry[] = [
     summary:
       'Seven years in the FIRST Global community, first as a competitor, then as a mentor, and now as a developer and production volunteer.',
     tech: ['Mentorship', 'Public Speaking', 'Fundraising', 'Video Production'],
-    accent: 'red',
-    emoji: '🤖',
     subsections: [
       {
         id: 'production-2026',
@@ -97,8 +93,6 @@ export const leadership: Entry[] = [
     tagline: 'Executive staff and production lead for Venezuela’s largest robotics competition.',
     summary: "Served on the executive organizing staff of Venezuela's largest robotics competition and led its production.",
     tech: ['Event Production', 'AV Design', 'Logistics', 'Team Training'],
-    accent: 'orange',
-    emoji: '🎬',
     images: [
       { src: asset('productioncopa-1.jpeg'), alt: 'Copa Ka’i arena lit up during the opening ceremony' },
       { src: asset('productioncopa-2.jpg'), alt: 'Students celebrating on the arena floor at Copa Ka’i' },
@@ -120,8 +114,6 @@ export const leadership: Entry[] = [
     summary:
       'Selected by IBM to bring mainframe skills to students on campus. Learning how the systems behind banks and airlines work, and sharing that with other students.',
     tech: ['IBM Z', 'Mainframe', 'Workshops'],
-    accent: 'blue',
-    emoji: '🖥️',
     currentlyWorking: true,
     images: [],
     // TODO(Gregory): first events or workshops once you start. Remove `draft` once there is at least one highlight.
