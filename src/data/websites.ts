@@ -28,17 +28,7 @@ export const websites: Entry[] = [
     summary:
       'Landing page for a residential and commercial remodeling business. It shows Google reviews and past work, and gathers leads in one place.',
     tech: ['Google reviews', 'Work gallery', 'Lead form'],
-    // TODO(Gregory): add a screenshot and the link once the site is public, and remove `comingSoon`.
-    placeholder: 'Site screenshot',
-    comingSoon: true,
-  },
-  {
-    id: 'next-site',
-    title: 'Next site',
-    role: 'Next up',
-    summary: "A spot saved for the next site I'm building.",
-    tech: [],
+    // TODO(Gregory): add a screenshot and the link once the site is public, and remove `placeholder`.
     placeholder: 'Coming soon',
-    teaser: true,
   },
 ]
