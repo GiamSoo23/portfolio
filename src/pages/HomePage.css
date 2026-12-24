@@ -26,7 +26,7 @@
   border: 1px solid var(--gold);
   outline: 1px solid var(--gold);
   outline-offset: 4px;
-  background: var(--night-2);
+  background: var(--jazz);
   color: var(--ivory);
 }
 
@@ -37,7 +37,7 @@
   line-height: 1.45;
   letter-spacing: 0.4em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--cream);
 }
 
 .education__degree {
@@ -55,7 +55,6 @@
 .education__meta {
   margin-top: 6px;
   font-size: 0.9375rem;
-  color: rgb(250 246 234 / 0.85);
 }
 
 .education__divider {
@@ -76,7 +75,7 @@
 }
 
 .education__divider .diamond {
-  background: var(--jazz-light);
+  background: var(--cream);
 }
 
 /* --- Explore --- */
