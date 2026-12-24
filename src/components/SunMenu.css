@@ -94,6 +94,11 @@
   }
 }
 
+/* Half a turn as the menu opens, and back as it closes. Comes after the hover turn to win over it. */
+.sun-menu[data-open='true'] .sun-menu__sun img {
+  transform: rotate(180deg);
+}
+
 .sun-menu__label {
   position: absolute;
   top: calc(100% + 9px);
