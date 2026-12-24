@@ -75,6 +75,6 @@ export const projects: Entry[] = [
       'Built a Swift menu-bar app and a Kotlin Android share-target so files move between Mac and Android in one hotkey.',
       'Implemented signed-URL access and a single-file relay schema, enabling native Android share-sheet integration.',
     ],
-    // TODO(Gregory): the Mox repo is private. Add its GitHub link here if you make it public.
+    links: [{ label: 'GitHub', href: 'https://github.com/GiamSoo23/Mox' }],
   },
 ]
