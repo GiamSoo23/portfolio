@@ -1,6 +1,6 @@
 # Gregory Ramírez Fuentes | Portfolio
 
-Personal portfolio built with React + TypeScript + Vite, styled with a neumorphic ("soft UI") design system.
+Personal portfolio built with React + TypeScript + Vite, in an art deco style with light nods to Maracaibo, Venezuela.
 
 ## Pages
 
@@ -31,8 +31,10 @@ npm run build
 
 Deploys automatically to GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`) on every push to `main`.
 
-## Neumorphism resources used as reference
+## Design
 
-- [design.dev Neumorphism CSS Generator](https://design.dev/tools/neumorphism/)
-- [Super Designer Neumorphism Generator](https://superdesigner.co/tools/neumorphism)
-- [Poper.ai Neumorphism UI Generator](https://www.poper.ai/tools/neumorphism-ui-generator/)
+- Colors, fonts and shared pieces (labels, buttons, headers) are in `src/index.css`.
+- Ornaments are SVGs exported from Figma, in `src/assets/ornaments/`.
+- The sun at the top opens the menu. `src/components/SunMenu.tsx` draws one ray per visible page.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to propose a change.
