@@ -31,7 +31,7 @@ export const pages: PageInfo[] = [
     id: 'experience',
     label: 'Experience',
     title: 'Experience',
-    description: 'Research at the EnCoDe Lab and the platform I lead for FIRST Global.',
+    description: 'Research at the EnCoDe Lab and the platform I built for FIRST Global.',
     thumbnail: experience[0].images?.[0],
     visible: published(experience).length > 0,
   },
@@ -75,7 +75,6 @@ export const hero = {
 }
 
 export const currently: string[] = [
-  'Lead Developer, FIRST Global',
   'Research Assistant, EnCoDe Lab at USF',
   'IBM Z Student Ambassador',
 ]

@@ -28,7 +28,7 @@ export const leadership: Entry[] = [
     title: 'FIRST Global',
     role: 'Mentor and Production Volunteer',
     summary:
-      'Seven years in the FIRST Global community, first as a competitor, then as a mentor, and now as a developer and production volunteer.',
+      'Seven years in the FIRST Global community, first as a competitor, then as a mentor, and most recently as a developer and production volunteer.',
     tech: ['Mentorship', 'Public Speaking', 'Fundraising', 'Video Production'],
     subsections: [
       {
