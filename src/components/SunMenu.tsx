@@ -23,6 +23,7 @@ const LABEL_WIDTH: Record<PageId, number> = {
   home: 104,
   experience: 226,
   projects: 188,
+  websites: 188,
   leadership: 226,
   skills: 128,
 }
