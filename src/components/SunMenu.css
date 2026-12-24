@@ -148,11 +148,18 @@
   height: calc(740 * var(--u));
 }
 
-.sun-menu__hint {
+.sun-menu__foot {
   position: absolute;
-  top: calc(690 * var(--u));
+  top: calc(592 * var(--u));
   left: 0;
   right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(24 * var(--u));
+}
+
+.sun-menu__hint {
   font-family: var(--font-label);
   font-size: calc(16 * var(--u));
   line-height: 1.2;
@@ -267,8 +274,18 @@
     height: calc(400 * var(--u));
   }
 
+  .sun-menu__foot {
+    top: calc(312 * var(--u));
+  }
+
   .sun-menu__hint {
-    top: calc(360 * var(--u));
     font-size: calc(12 * var(--u));
+  }
+}
+
+/* Short windows, such as a phone on its side: the button needs the room. */
+@media (max-height: 480px) {
+  .sun-menu__hint {
+    display: none;
   }
 }
