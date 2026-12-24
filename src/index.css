@@ -144,9 +144,13 @@ img {
   margin-right: -0.4em;
 }
 
+/* Whole links only, at any width: `round` stretches them to fit, and the last diamond closes the chain. */
 .chain {
   height: 16px;
-  background: url('./assets/ornaments/diamond-chain.svg') center / 480px 16px repeat-x;
+  padding-right: 12px;
+  background:
+    url('./assets/ornaments/diamond-chain-end.svg') right / 12px 16px no-repeat border-box,
+    url('./assets/ornaments/diamond-chain.svg') left / 48px 16px round no-repeat content-box;
 }
 
 /* --- Buttons --- */
