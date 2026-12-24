@@ -1,64 +1,55 @@
-import { contactLinks, currently, hero, SITE_NAME } from '../data/site'
+import burst from '../assets/ornaments/line-burst.svg'
+import sunrayRule from '../assets/ornaments/sunray-rule.svg'
+import { currently, hero, SITE_NAME } from '../data/site'
 import { routeHref } from '../hooks/useHashRoute'
+import { ContactLinks } from './ContactLinks'
 import { Greeting } from './Greeting'
-import { ArrowRightIcon, GitHubIcon, LinkedInIcon } from './icons'
+import { ArrowIcon } from './icons'
 import './Hero.css'
-
-const SOCIAL_ICONS = { linkedin: LinkedInIcon, github: GitHubIcon }
 
 export function Hero() {
   return (
-    <section id="home" className="hero">
+    <section className="hero">
       <div className="container hero__inner">
         <div className="hero__text">
           <Greeting />
           <h1 className="hero__title page-title" tabIndex={-1}>
-            I'm <span className="hero__accent">Gregory</span>.<br />
+            I'm <span className="hero__name">Gregory</span>.<br />
             I build interactive systems.
           </h1>
           <p className="hero__subtitle">{hero.subtitle}</p>
 
           <div className="hero__actions">
-            <a className="neu-btn hero__cta" href={routeHref('experience')}>
-              Check My Work <ArrowRightIcon size={16} />
+            <a className="btn btn--primary" href={routeHref('experience')}>
+              Check My Work <ArrowIcon />
             </a>
-          </div>
-
-          <div className="hero__socials">
-            {contactLinks.map(({ kind, label, href }) => {
-              const Icon = SOCIAL_ICONS[kind]
-              return (
-                <a
-                  key={kind}
-                  className="hero__social"
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={label}
-                >
-                  <Icon />
-                </a>
-              )
-            })}
+            <ContactLinks className="hero__socials" />
           </div>
         </div>
 
-        <div className="hero__photo-wrap">
-          <div className="hero__photo neu-raised">
-            <img src={hero.avatar} alt={SITE_NAME} />
+        <div className="hero__portrait">
+          <img className="hero__burst" src={burst} alt="" />
+          <div className="hero__arch">
+            <img src={hero.avatar} alt={SITE_NAME} width={800} height={800} />
           </div>
         </div>
       </div>
 
-      <div className="container">
-        <ul className="currently" aria-label="Currently">
+      <div className="container currently">
+        <h2 className="label" id="currently">
+          Currently
+        </h2>
+        <ul className="currently__list" aria-labelledby="currently">
           {currently.map((item) => (
-            <li key={item} className="currently__pill neu-pressed">
+            <li key={item} className="currently__chip">
+              <span className="diamond" />
               {item}
             </li>
           ))}
         </ul>
       </div>
+
+      <img className="hero__rule" src={sunrayRule} alt="" />
     </section>
   )
 }

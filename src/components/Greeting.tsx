@@ -1,58 +1,28 @@
-import { useEffect, useRef, useState } from 'react'
-import './Greeting.css'
+import { useEffect, useState } from 'react'
 
-const GREETINGS = ['Hi', 'Hola', 'Olá', 'Bonjour', 'Ciao', 'Hallo', 'こんにちは', '안녕하세요']
-const GLITCH_CHARS = '!<>-_\\/[]{}=+*^?#$%&aeiouAEIOU'
-const HOLD_MS = 1500
-const FRAME_MS = 35
+const GREETINGS = ['Hi', 'Hola', 'Bonjour', 'Olá', 'Ciao', 'Hallo', 'こんにちは', '안녕하세요']
+const SHOWN = 3
+const HOLD_MS = 2600
 
-function randomChar() {
-  return GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)]
-}
-
+/** Greeting chip: three languages at a time, moving on by one. Stays still with reduced motion. */
 export function Greeting() {
-  const [display, setDisplay] = useState(GREETINGS[0])
-  const wordIndex = useRef(0)
-  const timers = useRef<{ interval?: ReturnType<typeof setInterval>; timeout?: ReturnType<typeof setTimeout> }>({})
+  const [start, setStart] = useState(0)
 
   useEffect(() => {
-    const advance = () => {
-      wordIndex.current = (wordIndex.current + 1) % GREETINGS.length
-      const target = GREETINGS[wordIndex.current]
-      const totalFrames = target.length * 3 + 6
-      let frame = 0
-
-      timers.current.interval = setInterval(() => {
-        frame++
-        const revealCount = Math.floor((frame / totalFrames) * target.length)
-        let out = ''
-        for (let i = 0; i < target.length; i++) {
-          out += i < revealCount ? target[i] : randomChar()
-        }
-        setDisplay(out)
-
-        if (frame >= totalFrames) {
-          clearInterval(timers.current.interval)
-          setDisplay(target)
-          timers.current.timeout = setTimeout(advance, HOLD_MS)
-        }
-      }, FRAME_MS)
-    }
-
-    timers.current.timeout = setTimeout(advance, HOLD_MS)
-
-    return () => {
-      clearInterval(timers.current.interval)
-      clearTimeout(timers.current.timeout)
-    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = setInterval(() => setStart((s) => (s + 1) % GREETINGS.length), HOLD_MS)
+    return () => clearInterval(timer)
   }, [])
 
+  const shown = Array.from({ length: SHOWN }, (_, i) => GREETINGS[(start + i) % GREETINGS.length])
+
   return (
-    <p className="greeting">
-      <span className="greeting__word">{display}</span>
-      <span className="greeting__wave" aria-hidden="true">
-        👋
+    <p className="label greeting">
+      <span className="diamond" />
+      <span key={start} className="label__text greeting__words">
+        {shown.join(' · ')}
       </span>
+      <span className="diamond" />
     </p>
   )
 }

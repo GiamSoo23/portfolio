@@ -1,0 +1,202 @@
+/* --- About --- */
+
+.about {
+  padding: 72px 24px 96px;
+}
+
+.about__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) minmax(0, 387px);
+  justify-content: center;
+  align-items: center;
+  gap: 56px 72px;
+  margin-top: 56px;
+}
+
+.about__text {
+  display: grid;
+  gap: 20px;
+  font-size: 1.1875rem;
+  line-height: 1.68;
+}
+
+.education {
+  margin: 5px;
+  padding: 25px 28px;
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+  background: var(--night-2);
+  color: var(--ivory);
+}
+
+.education__label {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.education__degree {
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.5rem);
+  line-height: 1.22;
+}
+
+.education__school {
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.education__meta {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: rgb(250 246 234 / 0.85);
+}
+
+.education__divider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  height: 12px;
+  margin-top: 8px;
+}
+
+.education__divider::before,
+.education__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gold);
+}
+
+.education__divider .diamond {
+  background: var(--jazz-light);
+}
+
+/* --- Explore --- */
+
+.explore {
+  padding: 96px 24px;
+}
+
+.explore__cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  max-width: 984px;
+  margin: 56px auto 0;
+}
+
+.explore__cards li {
+  width: 312px;
+}
+
+.arch-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--gold);
+  border-radius: 156px 156px 0 0;
+  background: var(--night-2);
+  overflow: hidden;
+}
+
+.arch-card:focus-visible {
+  outline-offset: 5px;
+}
+
+.arch-card__image {
+  position: relative;
+  height: 220px;
+  padding: 12px 12px 0;
+  background: var(--night);
+}
+
+.arch-card__photo {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--gold);
+  border-bottom: 0;
+  border-radius: 144px 144px 0 0;
+  object-fit: cover;
+}
+
+.arch-card__lamp {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 128px;
+  transform: translateX(-50%);
+  transform-origin: bottom;
+  transition: transform 0.35s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .arch-card:hover .arch-card__lamp {
+    transform: translateX(-50%) scale(1.25);
+  }
+}
+
+.arch-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 24px 28px;
+}
+
+.arch-card__title {
+  font-size: 1.75rem;
+  line-height: 1.22;
+}
+
+.arch-card__text {
+  margin: 10px 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.arch-card .link-rule {
+  margin-top: auto;
+}
+
+@media (max-width: 960px) {
+  .about__inner {
+    grid-template-columns: minmax(0, 640px);
+  }
+
+  .education {
+    max-width: 387px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about {
+    padding: 48px 24px 56px;
+  }
+
+  .about__inner {
+    gap: 28px;
+    margin-top: 28px;
+  }
+
+  .about__text {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .explore {
+    padding: 56px 24px 96px;
+  }
+
+  .explore__cards {
+    margin-top: 28px;
+  }
+}
