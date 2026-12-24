@@ -25,7 +25,7 @@ export const experience: Entry[] = [
     id: 'first-global-platform',
     title: 'FIRST Global Staff Operations Platform',
     role: 'Lead Developer',
-    period: '2026', // TODO(Gregory): end month (it started in April 2026)
+    period: 'April 2026 - October 2026',
     location: 'Remote',
     tagline: 'A web app built to coordinate about 300 event staff and volunteers.',
     summary:
