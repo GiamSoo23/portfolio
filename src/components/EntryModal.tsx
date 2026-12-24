@@ -27,7 +27,7 @@ export function EntryModal({ entry, initialSubIndex = 0, onClose }: Props) {
     }
   }, [])
 
-  const meta = [entry.event, view.period, view.location].filter(Boolean).join(' · ')
+  const meta = entry.meta ?? [entry.event, view.period, view.location].filter(Boolean).join(' · ')
 
   return (
     <dialog
@@ -45,7 +45,7 @@ export function EntryModal({ entry, initialSubIndex = 0, onClose }: Props) {
           <CloseIcon />
         </button>
 
-        <Gallery key={subIndex} images={view.images} />
+        <Gallery key={subIndex} images={view.images} placeholder={entry.placeholder} />
 
         <div className="modal__content">
           <p className="role">{view.role}</p>

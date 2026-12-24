@@ -33,6 +33,8 @@ export interface Entry {
   location?: string
   /** Hackathon or event name, e.g. "ShellHacks 2026". */
   event?: string
+  /** Replaces the event and date line, e.g. "example.com · In progress". */
+  meta?: string
   summary: string
   /** One line for the card. The full `summary` stays in the modal. */
   tagline?: string
@@ -40,14 +42,22 @@ export interface Entry {
   /** Used when the entry has a single flat gallery (no subsections). */
   highlights?: string[]
   links?: EntryLink[]
+  /** Text of the card's main link. Defaults to "View Project". */
+  cardLinkLabel?: string
+  /** Shows "Coming soon" where the card's main link would be. */
+  comingSoon?: boolean
   /** Teammates' full names, shown as "Built with ...". */
   team?: string[]
   /** Photos served from public/projects/. The first one is the card thumbnail. Falls back to a fan pattern when empty. Ignored when `subsections` is set. */
   images?: Photo[]
+  /** Text over the fan pattern while there is no photo. */
+  placeholder?: string
   /** When set, the card and modal show a toggle to switch between sub-galleries (e.g. two different roles under one card). */
   subsections?: EntrySubsection[]
   /** Shows a "Currently Working" badge on the card. */
   currentlyWorking?: boolean
+  /** A placeholder card with no details to open. */
+  teaser?: boolean
   /** When true, the entry is not rendered anywhere on the site. */
   draft?: boolean
 }
