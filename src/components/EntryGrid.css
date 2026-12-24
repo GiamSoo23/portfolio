@@ -81,13 +81,8 @@
   outline-color: var(--gold);
 }
 
-.entry-card--teaser {
-  align-self: start;
-  cursor: default;
-}
-
 @media (hover: hover) {
-  .entry-card:not(.entry-card--teaser):hover {
+  .entry-card:hover {
     outline-color: var(--gold);
   }
 }
@@ -215,12 +210,6 @@
   align-items: center;
   gap: 8px 28px;
   margin-top: 14px;
-}
-
-.entry-card__soon {
-  padding: 8px 0;
-  font-weight: 500;
-  color: rgb(250 246 234 / 0.78);
 }
 
 /* --- Gallery --- */

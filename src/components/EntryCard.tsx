@@ -19,12 +19,12 @@ export function EntryCard({ entry, onExpand }: Props) {
 
   // The whole card opens the details for a pointer; the keyboard uses the button.
   const onCardClick = (e: MouseEvent) => {
-    if (!entry.teaser && !(e.target as HTMLElement).closest('a, button')) onExpand(entry, subIndex)
+    if (!(e.target as HTMLElement).closest('a, button')) onExpand(entry, subIndex)
   }
 
   return (
     <article
-      className={`entry-card ${entry.teaser ? 'entry-card--teaser' : ''}`}
+      className="entry-card"
       data-entry-id={entry.id} tabIndex={-1}
       onClick={onCardClick}
     >
@@ -47,19 +47,16 @@ export function EntryCard({ entry, onExpand }: Props) {
 
         <div className="entry-card__end">
           <div className="chain" />
-          {!entry.teaser && (
-            <div className="entry-card__actions">
-              <button className="btn btn--secondary" aria-label={`View details: ${entry.title}`} onClick={() => onExpand(entry, subIndex)}>
-                View Details <ArrowIcon />
-              </button>
-              {mainLink && (
-                <a className="link-rule" href={mainLink.href} target="_blank" rel="noreferrer">
-                  {entry.cardLinkLabel ?? 'View Project'} <ArrowIcon />
-                </a>
-              )}
-              {entry.comingSoon && <span className="entry-card__soon">Coming soon</span>}
-            </div>
-          )}
+          <div className="entry-card__actions">
+            <button className="btn btn--secondary" aria-label={`View details: ${entry.title}`} onClick={() => onExpand(entry, subIndex)}>
+              View Details <ArrowIcon />
+            </button>
+            {mainLink && (
+              <a className="link-rule" href={mainLink.href} target="_blank" rel="noreferrer">
+                {entry.cardLinkLabel ?? 'View Project'} <ArrowIcon />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>

@@ -44,8 +44,6 @@ export interface Entry {
   links?: EntryLink[]
   /** Text of the card's main link. Defaults to "View Project". */
   cardLinkLabel?: string
-  /** Shows "Coming soon" where the card's main link would be. */
-  comingSoon?: boolean
   /** Teammates' full names, shown as "Built with ...". */
   team?: string[]
   /** Photos served from public/projects/. The first one is the card thumbnail. Falls back to a fan pattern when empty. Ignored when `subsections` is set. */
@@ -56,8 +54,6 @@ export interface Entry {
   subsections?: EntrySubsection[]
   /** Shows a "Currently Working" badge on the card. */
   currentlyWorking?: boolean
-  /** A placeholder card with no details to open. */
-  teaser?: boolean
   /** When true, the entry is not rendered anywhere on the site. */
   draft?: boolean
 }
