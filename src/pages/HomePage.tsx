@@ -12,7 +12,7 @@ export function HomePage() {
       <Hero />
 
       <section className="about on-cream">
-        <SectionHeader label="About" title="A bit about me" onCream />
+        <SectionHeader label="My story" title="A bit about me" onCream />
         <div className="about__inner">
           <div className="about__text">
             {about.map((paragraph) => (

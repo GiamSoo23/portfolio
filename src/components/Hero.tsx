@@ -1,5 +1,4 @@
 import burst from '../assets/ornaments/line-burst.svg'
-import sunrayRule from '../assets/ornaments/sunray-rule.svg'
 import { currently, hero, SITE_NAME } from '../data/site'
 import { routeHref } from '../hooks/useHashRoute'
 import { ContactLinks } from './ContactLinks'
@@ -48,8 +47,6 @@ export function Hero() {
           ))}
         </ul>
       </div>
-
-      <img className="hero__rule" src={sunrayRule} alt="" />
     </section>
   )
 }
