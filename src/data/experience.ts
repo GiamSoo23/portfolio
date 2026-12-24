@@ -25,13 +25,12 @@ export const experience: Entry[] = [
     id: 'first-global-platform',
     title: 'FIRST Global Staff Operations Platform',
     role: 'Lead Developer',
-    period: 'April 2026 - Present',
+    period: '2026', // TODO(Gregory): end month (it started in April 2026)
     location: 'Remote',
     tagline: 'A web app built to coordinate about 300 event staff and volunteers.',
     summary:
       'A web app that replaced paper sheets and word-of-mouth coordination for about 300 staff and volunteers across 10 roles at the FIRST Global Challenge, a robotics competition with 191 national teams.',
     tech: ['Next.js 16', 'TypeScript', 'Prisma', 'Supabase', 'PostgreSQL', 'Vercel'],
-    currentlyWorking: true,
     images: [
       { src: asset('fgcops-1.jpeg'), alt: 'Step & Repeat tracker showing which national teams have been filmed' },
       { src: asset('fgcops-2.jpeg'), alt: 'Dialog for paging a team to a filming station' },
