@@ -116,7 +116,6 @@
   position: relative;
   height: 220px;
   padding: 12px 12px 0;
-  background: var(--night);
 }
 
 .arch-card__photo {
