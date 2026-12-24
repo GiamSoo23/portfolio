@@ -1,0 +1,23 @@
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 56px 24px;
+  background: var(--night-2);
+  text-align: center;
+}
+
+.footer__chain {
+  width: min(480px, 100%);
+}
+
+.footer__links {
+  display: flex;
+  gap: 16px;
+}
+
+.footer__copy {
+  font-size: 0.875rem;
+  color: rgb(250 246 234 / 0.75);
+}
