@@ -15,6 +15,10 @@ Hash-routed (`#/experience`), so deep links survive a refresh on GitHub Pages.
 
 Content lives in `src/data/`. Set `draft: true` on an entry to keep it off the site.
 
+## Search and link previews
+
+`index.html` holds the title, description, canonical URL, structured data, link preview tags and a plain summary for visitors without JavaScript. Update it when the bio or the main projects change. `public/sitemap.xml` lists only the home page, because search engines ignore the `#/` part of the other addresses.
+
 ## Development
 
 ```bash
