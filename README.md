@@ -9,6 +9,7 @@ Hash-routed (`#/experience`), so deep links survive a refresh on GitHub Pages.
 - **Home** (`#/`): intro, "Currently" strip, about, education, and a card for each page. Contact links live in the footer on every page.
 - **Experience** (`#/experience`): research and engineering roles.
 - **Projects** (`#/projects`): hackathon builds and side projects.
+- **Websites** (`#/websites`): sites designed and built for small businesses.
 - **Leadership** (`#/leadership`): SHPE at USF, FIRST Global, Copa Ka'i, IBM Z.
 - **Skills** (`#/skills`): skill groups linked to where each one was used, plus certifications and badges.
 

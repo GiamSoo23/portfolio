@@ -2,10 +2,11 @@ import { experience } from './experience'
 import { leadership } from './leadership'
 import { projects } from './projects'
 import { asset, published, type Photo } from './types'
+import { websites } from './websites'
 
 export const SITE_NAME = 'Gregory Ramírez Fuentes'
 
-export type PageId = 'home' | 'experience' | 'projects' | 'leadership' | 'skills'
+export type PageId = 'home' | 'experience' | 'projects' | 'websites' | 'leadership' | 'skills'
 
 export interface PageInfo {
   id: PageId
@@ -41,6 +42,14 @@ export const pages: PageInfo[] = [
     description: 'Hackathon builds and side projects, from rubble sensors to file relays.',
     thumbnail: projects[0].images?.[0],
     visible: published(projects).length > 0,
+  },
+  {
+    id: 'websites',
+    label: 'Websites',
+    title: 'Websites',
+    description: "Sites I design and build for small businesses, like Oviedo's Logistic.",
+    thumbnail: websites[0].images?.[0],
+    visible: published(websites).length > 0,
   },
   {
     id: 'leadership',

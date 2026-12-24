@@ -8,11 +8,13 @@ import { HomePage } from './pages/HomePage'
 import { LeadershipPage } from './pages/LeadershipPage'
 import { ProjectsPage } from './pages/ProjectsPage'
 import { SkillsPage } from './pages/SkillsPage'
+import { WebsitesPage } from './pages/WebsitesPage'
 
 const PAGE_COMPONENTS: Record<PageId, ComponentType> = {
   home: HomePage,
   experience: ExperiencePage,
   projects: ProjectsPage,
+  websites: WebsitesPage,
   leadership: LeadershipPage,
   skills: SkillsPage,
 }
