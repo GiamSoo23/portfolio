@@ -1,78 +1,74 @@
 :root {
-  --bg: #1a1c22;
-  --bg-raised: #1a1c22;
-  --shadow-dark: #101116;
-  --shadow-light: #262a33;
-  --text-primary: #f2f3f6;
-  --text-secondary: #9aa1b1;
-  --accent: #ff7a30;
-  --accent-glow: rgba(255, 122, 48, 0.4);
-  --accent-contrast: #ffffff;
-  --accent-2: #4c8bff;
-  --accent-2-glow: rgba(76, 139, 255, 0.4);
-  --accent-3: #1ec9b7;
-  --accent-3-glow: rgba(30, 201, 183, 0.4);
-  --accent-4: #a06bff;
-  --accent-4-glow: rgba(160, 107, 255, 0.4);
-  --accent-5: #ff4d94;
-  --accent-5-glow: rgba(255, 77, 148, 0.4);
-  --accent-6: #ffce45;
-  --accent-6-glow: rgba(255, 206, 69, 0.4);
-  --accent-7: #ef4444;
-  --accent-7-glow: rgba(239, 68, 68, 0.4);
-  --accent-8: #22c55e;
-  --accent-8-glow: rgba(34, 197, 94, 0.4);
-  --radius-lg: 28px;
-  --radius-md: 18px;
-  --radius-sm: 12px;
-  --radius-pill: 999px;
+  --night: #15203f;
+  --night-2: #1e2b50;
+  --cream: #efe6c4;
+  --ivory: #faf6ea;
+  --gold: #c9a03b;
+  --jazz: #b0352c;
+  --jazz-light: #e36a5d;
+  --slate: #5c6f84;
+  --charcoal: #22252a;
 
-  --font-body: 'Zalando Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Zalando Sans Expanded', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* Text and accents for the current surface. `.on-cream` swaps them. */
+  --text: var(--ivory);
+  --accent: var(--jazz-light);
+  --focus: var(--ivory);
+
+  --font-heading: 'Limelight', 'Broadway', Georgia, serif;
+  --font-display: 'Big Shoulders Inline Display', 'Big Shoulders Display', Impact, sans-serif;
+  --font-ray: 'Big Shoulders Display', Impact, sans-serif;
+  --font-label: 'Poiret One', 'Jost', 'Century Gothic', sans-serif;
+  --font-body: 'Jost', 'Century Gothic', 'Segoe UI', system-ui, sans-serif;
+
+  --stepped: polygon(
+    8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px), 0 8px, 8px 8px
+  );
 
   color-scheme: dark;
   font-family: var(--font-body);
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  height: 100%;
 }
 
 body {
   margin: 0;
-  background: radial-gradient(1100px 700px at 50% -8%, #21242c 0%, var(--bg) 55%) fixed;
-  color: var(--text-primary);
+  background: var(--night);
+  color: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3,
-h4,
 p {
   margin: 0;
 }
 
 h1,
 h2,
-h3,
-h4 {
+h3 {
   font-family: var(--font-heading);
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  text-wrap: balance;
 }
 
 button {
-  font-family: inherit;
-  cursor: pointer;
-  border: none;
+  padding: 0;
+  border: 0;
   background: none;
   color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 a {
@@ -87,90 +83,294 @@ ul {
 }
 
 img {
-  max-width: 100%;
   display: block;
+  max-width: 100%;
 }
 
-/* --- Neumorphism primitives --- */
-
-.neu-raised {
-  background: var(--bg-raised);
-  border-radius: var(--radius-md);
-  box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
 }
 
-.neu-raised-sm {
-  background: var(--bg-raised);
-  border-radius: var(--radius-sm);
-  box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+/* These take focus from code (route change, deep links), not from the keyboard. */
+.page-title:focus {
+  outline: none;
 }
 
-.neu-pressed {
-  background: var(--bg-raised);
-  border-radius: var(--radius-sm);
-  box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
-}
-
-.neu-flat {
-  background: var(--bg-raised);
-  border-radius: var(--radius-lg);
-  box-shadow: 6px 6px 14px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
-}
-
-.neu-btn {
-  background: var(--bg-raised);
-  border-radius: var(--radius-pill);
-  box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
-}
-
-.neu-btn:hover {
-  box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
-}
-
-.neu-btn:active {
-  box-shadow: inset 4px 4px 8px var(--shadow-dark), inset -4px -4px 8px var(--shadow-light);
-  transform: scale(0.98);
-}
-
-.neu-icon-btn {
-  background: var(--bg-raised);
-  border-radius: 50%;
-  box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
-}
-
-.neu-icon-btn:hover {
-  transform: translateY(-2px);
-}
-
-.neu-icon-btn:active {
-  box-shadow: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
-  transform: translateY(0);
+.on-cream {
+  --text: var(--night);
+  --accent: var(--jazz);
+  --focus: var(--night);
+  background: var(--cream);
+  color: var(--text);
 }
 
 .container {
   width: 100%;
-  max-width: 1180px;
+  max-width: 1248px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-.section-label {
+.page {
+  padding-top: 24px;
+  padding-bottom: 96px;
+}
+
+/* --- Small ornaments --- */
+
+.diamond {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.label {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  gap: 12px;
+  font-family: var(--font-label);
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  letter-spacing: 0.4em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
-.section-label::before {
+/* Cancels the trailing letter space so the label stays centered between its diamonds. */
+.label__text {
+  margin-right: -0.4em;
+}
+
+.chain {
+  height: 16px;
+  background: url('./assets/ornaments/diamond-chain.svg') center / 480px 16px repeat-x;
+}
+
+/* --- Buttons --- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 30px;
+  clip-path: var(--stepped);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn::before {
   content: '';
+  position: absolute;
+  inset: 0;
+  border: 14px solid transparent;
+  border-image: var(--frame) 14 / 14px stretch;
+  pointer-events: none;
+}
+
+.btn--primary {
+  --frame: url('./assets/ornaments/frame-inner-navy.svg');
+  background: var(--gold);
+  color: var(--night);
+}
+
+.btn--secondary {
+  --frame: url('./assets/ornaments/frame-gold.svg');
+}
+
+.btn--secondary .icon-arrow {
+  color: var(--gold);
+}
+
+/* The clip-path would hide an outer ring, so buttons draw their focus ring inside. */
+.btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -11px;
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    --frame: url('./assets/ornaments/frame-inner-ivory.svg');
+    background: var(--jazz);
+    color: var(--ivory);
+  }
+
+  .btn:hover .icon-arrow {
+    color: inherit;
+  }
+}
+
+.btn:active {
+  --frame: url('./assets/ornaments/frame-inner-ivory.svg');
+  background: var(--jazz);
+  color: var(--ivory);
+}
+
+.icon-arrow {
+  flex: none;
+}
+
+/* "Open Projects ⟶" with a gold rule that ends in a diamond. */
+.link-rule {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0 13px;
+  font-weight: 500;
+}
+
+.link-rule .icon-arrow {
+  color: var(--gold);
+}
+
+.link-rule::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 14px;
+  bottom: 6px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.link-rule::after {
+  content: '';
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
   background: var(--accent);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.icon-btn {
+  display: block;
+  width: 56px;
+  height: 56px;
+  color: var(--ivory);
+}
+
+.icon-btn svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.icon-btn__plate {
+  fill: var(--night-2);
+  transition: fill 0.2s ease;
+}
+
+.icon-btn:active .icon-btn__plate {
+  fill: var(--jazz);
+}
+
+@media (hover: hover) {
+  .icon-btn:hover .icon-btn__plate {
+    fill: var(--jazz);
+  }
+}
+
+/* --- Section headers --- */
+
+.header-left__label {
+  display: flex;
+}
+
+.header-left__label::after {
+  content: '';
+  flex: 1 1 0;
+  max-width: 160px;
+  height: 10px;
+  margin-left: 0.4em;
+  background: url('./assets/ornaments/stepped-rule.svg') left center / 160px 10px no-repeat;
+}
+
+.header-left__title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4.25rem, 2.9rem + 5.6vw, 5.5rem);
+  line-height: 1.19;
+}
+
+.header-left__intro {
+  margin-top: 10px;
+  max-width: 520px;
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+.header-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.header-center__rays {
+  width: 120px;
+  height: 60px;
+  margin-bottom: 12px;
+}
+
+.header-center__title {
+  margin: 12px 0;
+  font-size: clamp(1.4rem, 8vw, 2.875rem);
+  line-height: 1.22;
+}
+
+.header-center__rule {
+  width: 288px;
+  height: 20px;
+}
+
+@media (max-width: 640px) {
+  .label {
+    font-size: 1rem;
+    letter-spacing: 0.34em;
+  }
+
+  .label__text {
+    margin-right: -0.34em;
+  }
+
+  .header-left__label {
+    letter-spacing: 0.2em;
+  }
+
+  .header-center__rays {
+    width: 96px;
+    height: 48px;
+  }
+
+  .header-center__rule {
+    width: 230px;
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
