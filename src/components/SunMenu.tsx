@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import sun from '../assets/ornaments/sun.svg'
-import { pages, type PageId } from '../data/site'
+import { contactLinks, pages, type PageId } from '../data/site'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { routeHref } from '../hooks/useHashRoute'
+import { ArrowIcon } from './icons'
 import './SunMenu.css'
 
 /**
@@ -27,6 +28,8 @@ const LABEL_WIDTH: Record<PageId, number> = {
   leadership: 226,
   skills: 128,
 }
+
+const contact = contactLinks.find((link) => link.kind === 'linkedin')
 
 const points = (list: [number, number][]) => list.map((p) => p.join(',')).join(' ')
 
@@ -134,9 +137,16 @@ export function SunMenu({ active }: { active: PageId }) {
             )
           })}
         </svg>
-        <p className="sun-menu__hint" aria-hidden="true">
-          Tap the sun to close
-        </p>
+        <div className="sun-menu__foot">
+          {contact && (
+            <a className="btn btn--secondary" href={contact.href} target="_blank" rel="noreferrer" aria-label={`Contact me on ${contact.label}`}>
+              Contact Me <ArrowIcon />
+            </a>
+          )}
+          <p className="sun-menu__hint" aria-hidden="true">
+            Tap the sun to close
+          </p>
+        </div>
       </nav>
     </header>
   )
