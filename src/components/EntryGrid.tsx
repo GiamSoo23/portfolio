@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { published, type Entry } from '../data/types'
+import { EntryCard } from './EntryCard'
+import { EntryModal } from './EntryModal'
 import { PageHeader } from './PageHeader'
-import { ProjectCard } from './ProjectCard'
-import { ProjectModal } from './ProjectModal'
 import './EntryGrid.css'
 
 interface Props {
@@ -14,27 +14,18 @@ interface Props {
 
 export function EntryGrid({ entries, label, title, subtitle }: Props) {
   const [active, setActive] = useState<{ entry: Entry; subIndex: number } | null>(null)
-  const visible = published(entries)
 
   return (
-    <section className="projects page">
-      <div className="container">
-        <PageHeader label={label} title={title} subtitle={subtitle} />
+    <section className="page container">
+      <PageHeader label={label} title={title} subtitle={subtitle} />
 
-        <div className="projects__grid">
-          {visible.map((entry) => (
-            <ProjectCard
-              key={entry.id}
-              entry={entry}
-              onExpand={(e, subIndex) => setActive({ entry: e, subIndex })}
-            />
-          ))}
-        </div>
+      <div className="entry-grid">
+        {published(entries).map((entry) => (
+          <EntryCard key={entry.id} entry={entry} onExpand={(e, subIndex) => setActive({ entry: e, subIndex })} />
+        ))}
       </div>
 
-      {active && (
-        <ProjectModal entry={active.entry} initialSubIndex={active.subIndex} onClose={() => setActive(null)} />
-      )}
+      {active && <EntryModal entry={active.entry} initialSubIndex={active.subIndex} onClose={() => setActive(null)} />}
     </section>
   )
 }

@@ -1,537 +1,383 @@
-.projects {
-  position: relative;
-  padding: 100px 0;
-  isolation: isolate;
-}
-
-.projects::before {
-  content: '';
-  position: absolute;
-  inset: -1px 0;
-  z-index: -1;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.4) 14%,
-    rgba(0, 0, 0, 0.4) 86%,
-    transparent 100%
-  );
-}
-
-.projects__title {
-  margin-top: 14px;
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.projects__subtitle {
-  margin-top: 12px;
-  max-width: 560px;
-  color: var(--text-secondary);
-  line-height: 1.6;
-}
-
-.projects__grid {
-  margin-top: 44px;
+.entry-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 552px));
+  gap: 48px;
+  margin-top: 56px;
 }
 
-.project-card {
+/* --- Framed photo --- */
+
+.image-frame {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  isolation: isolate;
+  aspect-ratio: 552 / 300;
   overflow: hidden;
-  cursor: pointer;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  background: var(--night);
 }
 
-/* Soft light that tracks the cursor; --glow-x and --glow-y come from cardTilt. */
-.project-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: radial-gradient(260px circle at var(--glow-x, 50%) var(--glow-y, 50%), color-mix(in srgb, var(--card-accent) 16%, transparent), transparent);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-@media (hover: hover) {
-  .project-card:hover::after {
-    opacity: 1;
-  }
-}
-
-.project-card:focus-visible {
-  outline: 2px solid var(--card-accent);
-  outline-offset: 3px;
-}
-
-.project-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light),
-    0 14px 30px -12px var(--card-accent-glow);
-}
-
-/* --- Thumbnails --- */
-
-.project-thumb-wrap {
-  position: relative;
-}
-
-.project-card__badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #fff;
-  background: rgba(15, 17, 21, 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-.project-card__badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-8);
-  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
-  animation: badge-pulse 1.8s ease-in-out infinite;
-}
-
-@keyframes badge-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
-  }
-}
-
-.project-thumb {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(120% 140% at 25% 15%, color-mix(in srgb, var(--card-accent) 32%, transparent), transparent 65%),
-    linear-gradient(150deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.3));
-}
-
-.project-thumb img {
+.image-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.project-thumb__emoji {
-  font-size: 2.75rem;
-  filter: drop-shadow(0 8px 16px var(--card-accent-glow));
-}
-
-.project-thumb--modal {
-  aspect-ratio: 16 / 8;
-}
-
-.project-gallery__nav {
+.image-frame__placeholder {
   position: absolute;
-  top: 50%;
-  z-index: 2;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  background: rgba(15, 17, 21, 0.5);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  transition: background 0.15s ease, transform 0.15s ease;
-  transform: translateY(-50%);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 32px;
+  font-family: var(--font-label);
+  font-size: 1.125rem;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
 }
 
-.project-gallery__nav:hover {
-  background: rgba(15, 17, 21, 0.78);
-  transform: translateY(-50%) scale(1.08);
-}
-
-.project-gallery__nav--prev {
-  left: 12px;
-}
-
-.project-gallery__nav--next {
-  right: 12px;
-}
-
-.project-gallery__dots {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 6px;
-  z-index: 2;
-  display: flex;
-  justify-content: center;
-  gap: 2px;
-}
-
-.project-gallery__dot {
-  position: relative;
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.project-gallery__dot::after {
+.image-frame__placeholder::before {
   content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.4);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-  transition: background 0.15s ease, transform 0.15s ease;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../assets/ornaments/fan-tile.svg') center 30px / 120px;
+  opacity: 0.14;
 }
 
-.project-gallery__dot:hover::after {
-  background: rgba(255, 255, 255, 0.7);
+/* Thin line with a diamond in each corner. The diamonds sit on the line, so the box is 6px bigger. */
+.image-frame__border {
+  --diamond: url('../assets/ornaments/diamond-gold.svg');
+  position: absolute;
+  inset: 6px;
+  background:
+    var(--diamond) left top no-repeat,
+    var(--diamond) right top no-repeat,
+    var(--diamond) left bottom no-repeat,
+    var(--diamond) right bottom no-repeat;
+  pointer-events: none;
 }
 
-.project-gallery__dot.is-active::after {
-  background: var(--card-accent);
-  transform: scale(1.25);
+.image-frame__border::before {
+  content: '';
+  position: absolute;
+  inset: 5.5px;
+  border: 1px solid var(--gold);
 }
 
-.project-card__body {
-  padding: 22px 26px 0;
+/* --- Card --- */
+
+.entry-card {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  border: 1px solid var(--gold);
+  background: var(--night-2);
+  cursor: pointer;
+  outline: 1px solid transparent;
+  outline-offset: 5px;
+  transition: outline-color 0.2s ease;
 }
 
-.project-card__role {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--card-accent);
+.entry-card:focus {
+  outline-color: var(--gold);
 }
 
-.project-card__title {
-  margin-top: 8px;
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1.3;
+@media (hover: hover) {
+  .entry-card:hover {
+    outline-color: var(--gold);
+  }
 }
 
-.project-card__meta {
-  margin-top: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.project-card__summary {
-  margin-top: 12px;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  font-size: 0.95rem;
-}
-
-.project-card__tech {
-  margin-top: 14px;
-  overflow: hidden;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-/* The dot sits before each item and the first one on every line is clipped, so a
-   wrapped line never starts or ends with a stray separator. */
-.project-card__tech ul {
-  display: flex;
-  flex-wrap: wrap;
-  margin-left: -16px;
-}
-
-.project-card__tech li {
-  position: relative;
-  padding-left: 16px;
-}
-
-.project-card__tech li::before {
-  content: '·';
+.entry-card__badge {
   position: absolute;
-  left: 6px;
+  top: 28px;
+  left: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid var(--gold);
+  background: var(--night);
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
-.entry-tabs {
-  margin-top: 16px;
+.entry-card__body {
   display: flex;
-  gap: clamp(10px, 4vw, 20px);
-  border-bottom: 1px solid rgba(154, 161, 177, 0.18);
+  flex: 1;
+  flex-direction: column;
+  padding: 28px 32px 32px;
 }
 
-.entry-tabs__btn {
-  padding: 8px 0;
+/* Role line with a short double rule in front. */
+.role {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.role::before {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 5px;
+  border: solid var(--accent);
+  border-width: 1px 0;
+}
+
+.entry-card__title {
+  margin-top: 12px;
+  font-size: 1.75rem;
+  line-height: 1.29;
+}
+
+.entry-card__meta {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  color: rgb(250 246 234 / 0.78);
+}
+
+.entry-card__summary {
+  margin-top: 12px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  clip-path: inset(0 0 0 24px);
+  margin: 12px 0 0 -28px;
+  font-family: var(--font-label);
+  font-size: 1.0625rem;
+  letter-spacing: 0.1em;
+}
+
+/* The diamond before the first tag of each line is clipped away. */
+.tag-list li {
+  position: relative;
+  padding-left: 28px;
+}
+
+.tag-list li::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 14px;
+  border-bottom: 1px solid rgb(201 160 59 / 0.45);
+}
+
+.tabs__btn {
   margin-bottom: -1px;
-  border-bottom: 2px solid transparent;
-  font-size: 0.82rem;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--text-secondary);
-  transition: color 0.15s ease, border-color 0.15s ease;
+  padding: 9px 0;
+  border-bottom: 3px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
-.entry-tabs__btn:hover {
-  color: var(--text-primary);
+.tabs__btn[aria-pressed='true'] {
+  border-color: var(--gold);
 }
 
-.entry-tabs__btn.is-active {
-  color: var(--card-accent);
-  border-bottom-color: var(--card-accent);
-}
-
-@media (max-width: 359px) {
-  .entry-tabs {
-    gap: 10px;
-  }
-
-  .entry-tabs__btn {
-    font-size: 0.74rem;
+@media (hover: hover) {
+  .tabs__btn:hover {
+    border-color: var(--accent);
   }
 }
 
-.project-card__tags {
-  margin-top: 18px;
+.entry-card__end {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.entry-card__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tag {
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.project-card__expand {
-  align-self: flex-start;
-  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 20px 26px 26px;
-  padding: 12px 22px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--card-accent);
-  transition: box-shadow 0.15s ease;
+  gap: 8px 28px;
+  margin-top: 14px;
 }
 
-.project-card__actions {
+/* --- Gallery --- */
+
+.gallery__nav {
+  position: absolute;
+  top: calc(50% - 22px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold);
+  background: var(--night);
+}
+
+.gallery__nav--prev {
+  left: 24px;
+}
+
+.gallery__nav--next {
+  right: 24px;
+}
+
+@media (hover: hover) {
+  .gallery__nav:hover,
+  .modal__close:hover {
+    background: var(--jazz);
+  }
+}
+
+.gallery__dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 20px 26px 26px;
+  background: var(--night);
+  transform: translateX(-50%);
 }
 
-.project-card__actions .project-card__expand {
-  margin: 0;
+.gallery__dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
 }
 
-.project-card__view {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 22px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: #101116;
-  background: var(--card-accent);
+.gallery__dot::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--slate);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 
-.project-card__view:focus-visible {
-  outline-color: var(--card-accent);
+.gallery__dot[aria-pressed='true']::before {
+  width: 14px;
+  height: 14px;
+  background: var(--gold);
 }
 
-.project-card__expand:hover {
-  box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light),
-    0 4px 14px -4px var(--card-accent-glow);
-}
-
-/* --- Modal --- */
-
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  animation: fade-in 0.18s ease;
-}
+/* --- Details dialog --- */
 
 .modal {
-  width: 100%;
-  max-width: 560px;
-  max-height: 88vh;
-  overflow-y: auto;
-  overflow-x: hidden;
+  width: min(720px, 100% - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 48px);
   padding: 0;
-  position: relative;
-  animation: pop-in 0.2s ease;
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+  background: var(--night-2);
+  color: var(--ivory);
+  overscroll-behavior: contain;
+  animation: modal-in 0.25s ease;
 }
 
-.modal__content {
-  padding: 28px 36px 36px;
+.modal::backdrop {
+  background: rgb(10 16 34 / 0.82);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 .modal__close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
+  position: sticky;
   z-index: 2;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-secondary);
+  top: 24px;
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 24px 24px -68px 0;
+  border: 1px solid var(--gold);
+  background: var(--night);
+}
+
+.modal__content {
+  padding: 28px 32px 36px;
 }
 
 .modal__title {
-  margin-top: 8px;
-  font-size: 1.5rem;
-  font-weight: 800;
-  line-height: 1.3;
-  padding-right: 40px;
-}
-
-.modal__meta {
-  margin-top: 8px;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
+  margin-top: 12px;
+  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2rem);
+  line-height: 1.25;
 }
 
 .modal__summary {
   margin-top: 18px;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  font-size: 0.95rem;
 }
 
 .modal__highlights {
+  display: grid;
+  gap: 12px;
   margin-top: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
 }
 
 .modal__highlights li {
   position: relative;
-  padding-left: 20px;
-  line-height: 1.6;
-  font-size: 0.95rem;
-  color: var(--text-primary);
+  padding-left: 24px;
 }
 
 .modal__highlights li::before {
   content: '';
   position: absolute;
+  top: 0.55em;
   left: 0;
-  top: 8px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--card-accent);
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 
 .modal__team {
-  margin-top: 20px;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
+  margin-top: 18px;
 }
 
-.modal__tags {
-  margin-top: 22px;
+.modal__chain {
+  margin-top: 18px;
 }
 
 .modal__links {
-  margin-top: 26px;
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 16px;
+  margin-top: 20px;
 }
 
-.modal__link {
-  display: inline-flex;
-  padding: 12px 24px;
-  font-weight: 700;
-  color: var(--accent-contrast);
-  background: var(--card-accent);
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
+@media (max-width: 860px) {
+  .entry-grid {
+    grid-template-columns: minmax(0, 552px);
+    justify-content: center;
+    gap: 32px;
+    margin-top: 36px;
   }
 }
 
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@media (min-width: 640px) {
-  .projects__grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 640px) {
+  .entry-card__body,
+  .modal__content {
+    padding: 24px;
   }
 
-  /* When the total number of cards is odd, give the trailing one its own row and
-     center it at normal card width instead of stretching it edge to edge. Keeps
-     working automatically as cards are added. */
-  .projects__grid > .project-card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-    width: 100%;
-    max-width: 552px;
-    margin: 0 auto;
+  .image-frame__placeholder {
+    font-size: 1rem;
   }
 }
