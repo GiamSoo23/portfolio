@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { PageHeader } from '../components/PageHeader'
-import { accentStyle } from '../data/accentColors'
 import { certifications, skillGroups, type SkillGroup, type SkillUse } from '../data/skills'
+import './SkillsPage.css'
 
 function UsedInLink({ use }: { use: SkillUse }) {
   if (!use.href) return <>{use.label}</>
@@ -21,14 +21,14 @@ function SkillGroupCard({ group }: { group: SkillGroup }) {
   const hasUses = group.skills.some((s) => s.usedIn.length > 0)
 
   return (
-    <div className="skill-group neu-raised" style={accentStyle(group.accent)}>
+    <div className="skill-group">
       <h2 className="skill-group__title">{group.title}</h2>
       <div className="skill-group__chips">
         {group.skills.map((s) =>
           s.usedIn.length > 0 ? (
             <button
               key={s.name}
-              className={`skill-chip neu-btn ${s.name === selected ? 'is-active' : ''}`}
+              className="skill-chip"
               aria-pressed={s.name === selected}
               onMouseEnter={() => !pinned && setSelected(s.name)}
               onFocus={() => setSelected(s.name)}
@@ -40,7 +40,7 @@ function SkillGroupCard({ group }: { group: SkillGroup }) {
               {s.name}
             </button>
           ) : (
-            <span key={s.name} className="skill-chip skill-chip--static neu-pressed">
+            <span key={s.name} className="skill-chip skill-chip--static">
               {s.name}
             </span>
           ),
@@ -69,40 +69,38 @@ function SkillGroupCard({ group }: { group: SkillGroup }) {
 
 export function SkillsPage() {
   return (
-    <section className="projects page">
-      <div className="container">
-        <PageHeader
-          label="Toolbox"
-          title="Skills"
-          subtitle="Only things I have actually used in the work on this site. Pick a skill to jump to where it shows up."
-        />
+    <section className="page container">
+      <PageHeader
+        label="Toolbox"
+        title="Skills"
+        subtitle="Only things I have actually used in the work on this site. Pick a skill to jump to where it shows up."
+      />
 
-        <div className="skills__grid">
-          {skillGroups.map((group) => (
-            <SkillGroupCard key={group.id} group={group} />
+      <div className="skills__grid">
+        {skillGroups.map((group) => (
+          <SkillGroupCard key={group.id} group={group} />
+        ))}
+      </div>
+
+      <div className="skills__section" data-entry-id="certifications" tabIndex={-1}>
+        <h2 className="skills__heading">Certifications and badges</h2>
+        <div className="certs__grid">
+          {certifications.map((cert) => (
+            <div key={cert.id} className="cert">
+              <p className="role">
+                {cert.status}
+                {cert.date ? ` · ${cert.date}` : ''}
+              </p>
+              <h3 className="cert__name">{cert.name}</h3>
+              <p className="cert__issuer">{cert.issuer}</p>
+              {cert.note && <p className="cert__note">{cert.note}</p>}
+              {cert.verifyUrl && (
+                <a className="link-rule" href={cert.verifyUrl} target="_blank" rel="noreferrer">
+                  Verify
+                </a>
+              )}
+            </div>
           ))}
-        </div>
-
-        <div className="skills__section" data-entry-id="certifications" tabIndex={-1}>
-          <h2 className="section-heading">Certifications and badges</h2>
-          <div className="certs__grid">
-            {certifications.map((cert) => (
-              <div key={cert.id} className="cert neu-raised-sm">
-                <span className={`cert__status cert__status--${cert.status.toLowerCase()}`}>
-                  {cert.status}
-                  {cert.date ? ` · ${cert.date}` : ''}
-                </span>
-                <p className="cert__name">{cert.name}</p>
-                <p className="cert__issuer">{cert.issuer}</p>
-                {cert.note && <p className="cert__note">{cert.note}</p>}
-                {cert.verifyUrl && (
-                  <a className="text-link" href={cert.verifyUrl} target="_blank" rel="noreferrer">
-                    Verify
-                  </a>
-                )}
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

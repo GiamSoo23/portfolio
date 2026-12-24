@@ -1,0 +1,129 @@
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 56px;
+}
+
+.skill-group,
+.cert {
+  border: 1px solid var(--gold);
+  background: var(--night-2);
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 32px;
+}
+
+.skill-group__title {
+  font-size: 1.75rem;
+  line-height: 1.22;
+}
+
+.skill-group__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.skill-chip {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid var(--gold);
+  background: var(--night);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.skill-chip[aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--night);
+}
+
+.skill-chip--static {
+  border-color: var(--slate);
+}
+
+.skill-group__used {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgb(201 160 59 / 0.45);
+  font-size: 1rem;
+}
+
+.skill-group__used-label {
+  font-weight: 600;
+}
+
+.skill-group__used a {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
+}
+
+.skill-group__hint {
+  color: rgb(250 246 234 / 0.78);
+}
+
+.skills__section {
+  margin-top: 80px;
+}
+
+.skills__section:focus {
+  outline: none;
+}
+
+.skills__heading {
+  font-size: clamp(1.7rem, 1.3rem + 1.8vw, 2.25rem);
+  line-height: 1.22;
+}
+
+.certs__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.cert {
+  padding: 26px 28px;
+}
+
+.cert__name {
+  margin-top: 12px;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.cert__issuer {
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.cert__note {
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
+@media (max-width: 900px) {
+  .skills__grid,
+  .certs__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .skills__grid {
+    margin-top: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .skill-group,
+  .cert {
+    padding: 24px;
+  }
+}
