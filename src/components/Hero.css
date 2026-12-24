@@ -49,13 +49,13 @@
   backface-visibility: hidden;
 }
 
-/* Each half stops just short of the middle, which leaves the hinge line. */
+/* The halves overlap by a hair, so no line shows between them. */
 .flap__half--top {
-  clip-path: inset(0 0 calc(50% + 0.5px));
+  clip-path: inset(0 0 50%);
 }
 
 .flap__half--bottom {
-  clip-path: inset(calc(50% + 0.5px) 0 0);
+  clip-path: inset(calc(50% - 0.5px) 0 0);
 }
 
 .greeting[data-moving='true'] .flap__half--falling {
