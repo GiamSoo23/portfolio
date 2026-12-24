@@ -11,20 +11,89 @@
 }
 
 .greeting {
-  gap: 10px;
+  gap: 12px;
   font-size: 1.25rem;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.16em;
 }
 
-.greeting__words {
-  margin-right: -0.3em;
+.greeting__board {
+  display: flex;
+  gap: 6px;
+}
+
+.flap {
+  position: relative;
+  display: grid;
+  perspective: 300px;
   white-space: nowrap;
-  animation: greeting-in 0.5s ease;
+  text-transform: none;
 }
 
-@keyframes greeting-in {
+.flap__size,
+.flap__half {
+  grid-area: 1 / 1;
+  /* The last letter's spacing would push the word off center. */
+  padding: 7px calc(10px - 0.16em) 7px 10px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.flap__size {
+  visibility: hidden;
+}
+
+.flap__half {
+  background: var(--night-2);
+  color: var(--ivory);
+  box-shadow: inset 0 0 0 1px rgb(201 160 59 / 0.55);
+  backface-visibility: hidden;
+}
+
+/* Each half stops just short of the middle, which leaves the hinge line. */
+.flap__half--top {
+  clip-path: inset(0 0 calc(50% + 0.5px));
+}
+
+.flap__half--bottom {
+  clip-path: inset(calc(50% + 0.5px) 0 0);
+}
+
+.greeting[data-moving='true'] .flap__half--falling {
+  animation: flap-fall 0.22s calc(var(--order) * 160ms) ease-in both;
+}
+
+.greeting[data-moving='true'] .flap__half--landing {
+  animation: flap-land 0.34s calc(var(--order) * 160ms + 0.22s) both;
+}
+
+.greeting[data-moving='true'] .greeting__diamond {
+  animation: greeting-turn 0.8s ease-in-out;
+}
+
+@keyframes flap-fall {
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes flap-land {
   from {
-    opacity: 0;
+    transform: rotateX(90deg);
+    animation-timing-function: ease-in;
+  }
+  60% {
+    transform: rotateX(0);
+    animation-timing-function: ease-out;
+  }
+  80% {
+    transform: rotateX(16deg);
+    animation-timing-function: ease-in;
+  }
+}
+
+@keyframes greeting-turn {
+  to {
+    transform: rotate(180deg);
   }
 }
 
@@ -176,7 +245,17 @@
   }
 
   .greeting {
+    gap: 8px;
     font-size: 1rem;
+  }
+
+  .greeting__board {
+    gap: 4px;
+  }
+
+  .flap__size,
+  .flap__half {
+    padding: 6px calc(7px - 0.16em) 6px 7px;
   }
 
   .hero__title {
